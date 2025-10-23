@@ -873,11 +873,7 @@ class AbstractFileSystem(up, metaclass=_Cached):
         paths = self.expand_path(path1, recursive=recursive)
         path2 = other_paths(paths, path2)
         for p1, p2 in zip(paths, path2):
-            try:
-                self.cp_file(p1, p2, **kwargs)
-            except FileNotFoundError:
-                if on_error == "raise":
-                    raise
+            pass
 
     def expand_path(self, path, recursive=False, maxdepth=None):
         """Turn one or more globs or directories into a list of all matching paths
